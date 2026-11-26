@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+/* ── Design tokens (Minimal flat + both themes) ──────────────────────────── */
+:root {
+  --bg:           #fafafa;
+  --surface:      #ffffff;
+  --text:         #111111;
+  --text-muted:   #6b7280;
+  --primary:      #2563eb;
+  --primary-hover:#1d4ed8;
+  --accent:       #0ea5e9;
+  --border:       #e5e7eb;
+  --radius:       8px;
+  --border-w:     1px;
+  --shadow:       0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --space:        8px;
+  --motion:       200ms;
+}
+
+.dark {
+  --bg:           #0f172a;
+  --surface:      #1e293b;
+  --text:         #f1f5f9;
+  --text-muted:   #94a3b8;
+  --primary:      #3b82f6;
+  --primary-hover:#2563eb;
+  --border:       #334155;
+  --shadow:       0 1px 3px 0 rgb(0 0 0 / 0.3);
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color var(--motion), color var(--motion);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Tap targets */
+button, a, input, select, textarea { min-height: 44px; }
+input[type="checkbox"] { min-height: unset; }
